@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracing Sheets | Lawwin Kids</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:#fff7e6;color:#333}
+.ui{max-width:760px;margin:0 auto;padding:16px;text-align:center}
+h1{margin:8px 0;font-size:24px;color:#e0662b}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+button,select{font:inherit;padding:10px 14px;border-radius:10px;border:2px solid #e0662b;background:#fff;cursor:pointer}
+button.on,.go{background:#e0662b;color:#fff}
+#sheet{background:#fff;width:8.5in;max-width:100%;margin:12px auto;padding:.4in;border:1px solid #ddd}
+.t{text-align:center;font-size:22px;font-weight:bold;margin:0 0 4px}
+.sub{text-align:center;font-size:13px;color:#777;margin-bottom:10px}
+.line{display:flex;align-items:center;border-bottom:2px solid #eee;height:1.15in;direction:ltr}
+.line svg{height:100%;flex:1;min-width:0}
+.foot{text-align:center;font-size:12px;color:#888;margin-top:8px}
+.priv{font-size:12px;color:#777}
+@page{size:letter;margin:0}
+@media print{.line{height:1.3in}.t{font-size:26px}body{background:#fff}.ui>*:not(#sheet){display:none}.ui{padding:0;max-width:none}#sheet{border:0;margin:0;width:8.5in;padding:.4in}}
+</style></head><body>
+<style>@media print{.lk-nav{display:none!important}}</style>
+<div class="lk-nav" style="text-align:center;padding:10px;font:700 16px Arial,Tahoma,sans-serif"><a href="index.html" style="color:#c2410c">Free name coloring page / صفحة تلوين الاسم مجانًا</a></div>
+<div class="ui">
+<h1 id="h">ورقة تتبع الحروف | Tracing Sheets</h1>
+<div class="row" id="modes"></div>
+<div class="row"><button class="go" onclick="window.print()">طباعة / Print or Save PDF</button></div>
+<div class="priv">لا نجمع أي بيانات. Nothing is saved or sent.</div>
+<div id="sheet"><p class="t" id="t"></p><div class="sub" id="s"></div><div id="lines"></div><div class="foot">Lawwin Kids | youtube.com/@lawwinkids</div></div></div>
+<script>
+const sets={
+ar:{n:"الحروف العربية",items:"أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" "),rtl:1},
+en:{n:"English A-Z",items:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")},
+num:{n:"الأرقام 1-10 / Numbers",items:"1 2 3 4 5 6 7 8 9 10".split(" ")},
+an:{n:"أرقام عربية ١-١٠",items:"١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠".split(" "),rtl:1}};
+let mode="ar",page=0;const PER=6;
+function line(ch,rtl){const w=600,h=110,n=5;let x=[];
+ let s=`<svg viewBox="0 0 ${w*1.0} ${h}" preserveAspectRatio="xMidYMid meet" style="direction:ltr">`;
+ const cell=w/(n+1);
+ for(let i=0;i<=n;i++){const cx=rtl?w-cell*(i+.5):cell*(i+.5);
+  s+=`<text x="${cx}" y="68" text-anchor="middle" font-size="74" font-family="Tahoma,Arial,sans-serif" `+(i==0?`fill="#bbb" stroke="#999" stroke-width="1"`:`fill="none" stroke="#777" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"`)+`>${ch}</text>`;}
+ return s+"</svg>"}
+function render(){const S=sets[mode],pages=Math.ceil(S.items.length/PER);
+ document.getElementById("t").textContent=S.n+" — هذه الورقة لـ ........................";
+ document.getElementById("s").textContent="تتبع الحرف بقلمك ثم لوّن | Trace each one with a pencil";
+ document.getElementById("lines").innerHTML=S.items.slice(page*PER,page*PER+PER).map(c=>`<div class="line">${line(c,S.rtl)}</div>`).join("");
+ const m=document.getElementById("modes");m.innerHTML=Object.keys(sets).map(k=>`<button class="${k==mode?'on':''}" onclick="mode='${k}';page=0;render()">${sets[k].n}</button>`).join("")+
+ `<button onclick="page=(page+1)%${pages};render()">الصفحة / Page ${page+1}/${pages} ▶</button>`}
+const q=(location.hash.match(/mode=(\w+)/)||[])[1];if(q&&sets[q])mode=q;
+const pg=(location.hash.match(/page=(\d+)/)||[])[1];if(pg)page=+pg;
+render();
+</script></body></html>
