@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Name Coloring Page | Lawwin Kids</title>
+<meta name="description" content="Type a child's name and print a free coloring page of it. Arabic and English. Nothing is saved.">
+<style>
+:root{--y:#FFD21F;--k:#111;--o:#FF7A00;--c:#FFF6CC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c);color:var(--k);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:18px}
+header{background:var(--y);border:3px solid var(--k);border-radius:24px;box-shadow:5px 5px 0 var(--k);padding:22px 18px;text-align:center}
+header h1{margin:0 0 4px;font-size:clamp(26px,6vw,42px);font-weight:900}
+header p{margin:4px 0;font-size:17px}
+.ar{font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#C85A00}
+.panel{margin:18px 0;background:#fff;border:3px solid var(--k);border-radius:20px;padding:16px;box-shadow:4px 4px 0 var(--k)}
+label{display:block;font-weight:800;margin-bottom:6px}
+input[type=text]{width:100%;font-size:26px;padding:12px 14px;border:3px solid var(--k);border-radius:14px;font-family:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+button,.btn{font:inherit;font-weight:800;font-size:18px;min-height:48px;padding:0 22px;background:var(--o);color:var(--k);border:3px solid var(--k);border-radius:999px;box-shadow:3px 3px 0 var(--k);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.alt,.btn.alt{background:#fff}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:4px solid #0a58ca;outline-offset:2px}
+.opt{font-weight:700;display:flex;gap:6px;align-items:center}
+.hint{font-size:14px;color:#444;margin:8px 0 0}
+#sheet{background:#fff;border:3px solid var(--k);border-radius:8px;margin:18px auto;max-width:760px;aspect-ratio:8.5/11;position:relative}
+#sheet svg{display:block;width:100%;height:100%}
+.links h2{margin:0 0 10px;font-size:24px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:block;padding:14px;background:var(--c);border:3px solid var(--k);border-radius:16px;color:var(--k);text-decoration:none;box-shadow:3px 3px 0 var(--k)}
+.card strong{display:block;font-size:18px}
+.card.dark{background:var(--k);color:#fff}
+footer{text-align:center;font-size:14px;color:#444;margin:20px 0}
+@media print{
+ @page{size:letter portrait;margin:0}
+ body{background:#fff}
+ .wrap{padding:0;max-width:none}
+ header,.panel,.links,footer,.noprint{display:none!important}
+ #sheet{border:0;border-radius:0;margin:0;max-width:none;width:8.5in;height:11in;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<style>@media print{.lk-nav{display:none!important}}</style>
+<div class="lk-nav" style="text-align:center;padding:10px;font:700 16px Arial,Tahoma,sans-serif"><a href="tracing.html" style="color:#c2410c">Free tracing sheets / أوراق تتبع الحروف مجانًا</a></div>
+
+<div class="wrap">
+<header>
+ <h1>Free Name Coloring Page</h1>
+ <p class="ar" dir="rtl" lang="ar">لوّن اسمك: صفحة تلوين مجانية</p>
+ <p>Type a name, print the page, and let the child color the big letters.</p>
+ <p class="ar" dir="rtl" lang="ar">اكتب الاسم، اطبع الصفحة، ودع الطفل يلوّن الحروف.</p>
+</header>
+
+<section class="panel">
+ <label for="name">Name / الاسم</label>
+ <input id="name" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Omar  /  عمر">
+ <div class="row">
+  <label class="opt"><input type="checkbox" id="deco" checked> Stars and border</label>
+  <button id="print" type="button">Print / Save as PDF</button>
+ </div>
+ <p class="hint">Works in Arabic and English. Up to 14 letters. Your text is only drawn on this page. Nothing is saved or sent anywhere.</p>
+ <p class="hint ar" dir="rtl" lang="ar">يعمل بالعربي والإنجليزي. حتى 14 حرفًا. لا يتم حفظ الاسم أو إرساله لأي جهة.</p>
+</section>
+
+<div id="sheet" role="img" aria-label="Coloring page preview"></div>
+
+<section class="panel links">
+ <h2>More from Lawwin Kids <span class="ar" dir="rtl" lang="ar">لوّن كيدز</span></h2>
+ <div class="grid">
+  <a class="card dark" href="https://lawwinkids.gumroad.com/l/my-first-colors-free-sample" target="_blank" rel="noopener noreferrer"><strong>Free coloring sample</strong>Get a free printable pack.</a>
+  <a class="card" href="https://lawwinkids.gumroad.com" target="_blank" rel="noopener noreferrer"><strong>Printable packs</strong>Coloring, tracing and learning packs for kids.</a>
+  <a class="card" href="https://www.youtube.com/@lawwinkids" target="_blank" rel="noopener noreferrer"><strong>Lawwin Kids on YouTube</strong>Letters, numbers and colors.</a>
+  <a class="card" href="https://www.youtube.com/@noorsoghar" target="_blank" rel="noopener noreferrer"><strong>Noor Kids on YouTube</strong>Stories and manners for little ones.</a>
+ </div>
+</section>
+<footer>Made for children by Lawwin Kids. No ads, no tracking, no accounts.</footer>
+</div>
+
+<script>
+(function(){
+ var NS='http://www.w3.org/2000/svg', W=850, H=1100;
+ var inp=document.getElementById('name'), deco=document.getElementById('deco'), sheet=document.getElementById('sheet');
+ var EN='"Arial Rounded MT Bold","Trebuchet MS","Segoe UI",Arial,sans-serif';
+ var AR='"Noto Kufi Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif';
+ function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+ function isAr(s){return /[\u0600-\u06FF]/.test(s)}
+ function star(cx,cy,r,p){var pts=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}
+  el('polygon',{points:pts.join(' '),fill:'#fff',stroke:'#111','stroke-width':7,'stroke-linejoin':'round'},p)}
+ function draw(){
+  var name=inp.value.replace(/[<>]/g,'').trim().slice(0,14);
+  sheet.textContent='';
+  var svg=el('svg',{viewBox:'0 0 '+W+' '+H,xmlns:NS},sheet);
+  el('rect',{x:0,y:0,width:W,height:H,fill:'#fff'},svg);
+  if(deco.checked){
+   el('rect',{x:30,y:30,width:W-60,height:H-60,rx:36,fill:'none',stroke:'#111','stroke-width':10},svg);
+   el('rect',{x:52,y:52,width:W-104,height:H-104,rx:26,fill:'none',stroke:'#111','stroke-width':4,'stroke-dasharray':'2 18','stroke-linecap':'round'},svg);
+   [[130,150,46],[W-130,150,46],[130,H-300,36],[W-130,H-300,36],[W/2,170,30]].forEach(function(s){star(s[0],s[1],s[2],svg)});
+  }
+  var ar=isAr(name);
+  var top=el('text',{x:W/2,y:300,'text-anchor':'middle','font-size':ar?62:54,'font-weight':800,'font-family':ar?AR:EN,fill:'#111'},svg);
+  top.textContent=ar?'هذه الصفحة لـ':'This page is for';
+  if(ar)top.setAttribute('direction','rtl');
+  var t=el('text',{x:W/2,y:H/2+60,'text-anchor':'middle','dominant-baseline':'middle',fill:'#fff',stroke:'#111','stroke-width':14,'stroke-linejoin':'round','paint-order':'stroke','font-weight':900,'font-family':ar?AR:EN,'font-size':260},svg);
+  if(ar){t.setAttribute('direction','rtl');t.setAttribute('lang','ar')}
+  t.textContent=name||(ar?'اسمك':'Name');
+  if(!name)t.setAttribute('opacity','0.35');
+  var bb=t.getBBox(), maxW=W-170, maxH=340, k=Math.min(maxW/bb.width,maxH/bb.height,3);
+  var fs=260*k;t.setAttribute('font-size',fs);
+  t.setAttribute('stroke-width',Math.max(9,fs*0.055));
+  var low=el('text',{x:W/2,y:H-150,'text-anchor':'middle','font-size':ar?46:40,'font-weight':700,'font-family':ar?AR:EN,fill:'#111'},svg);
+  low.textContent=ar?'لوّن كل حرف بألوانك المفضلة!':'Color every letter your favorite colors!';
+  if(ar)low.setAttribute('direction','rtl');
+  var brand=el('text',{x:W/2,y:H-80,'text-anchor':'middle','font-size':26,'font-weight':700,'font-family':EN,fill:'#111'},svg);
+  brand.textContent='Lawwin Kids  |  youtube.com/@lawwinkids';
+  sheet.setAttribute('aria-label','Coloring page for '+(name||'a child'));
+ }
+ inp.addEventListener('input',draw);deco.addEventListener('change',draw);
+ document.getElementById('print').addEventListener('click',function(){window.print()});
+ // test hook only: pre-fill from #name in the address bar. Never stored or sent.
+ var h=decodeURIComponent((location.hash||'').replace(/^#/,''));if(h)inp.value=h.slice(0,14);
+ draw();
+})();
+</script>
+</body>
+</html>
