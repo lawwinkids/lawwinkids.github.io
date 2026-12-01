@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مساعد Lawwin Kids</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", Tahoma, sans-serif; background:#FFF7EC; color:#333; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  .app { width:100%; max-width:480px; min-height:100vh; background:#fff; display:flex; flex-direction:column; box-shadow:0 0 24px rgba(0,0,0,.08); }
+  header { background:linear-gradient(135deg,#FF8A3D,#FF5E7E); color:#fff; padding:16px; text-align:center; }
+  header h1 { font-size:20px; }
+  header p { font-size:12px; opacity:.9; margin-top:4px; }
+  .tabs { display:flex; }
+  .tabs button { flex:1; padding:12px; border:none; background:#f2ece4; font-size:15px; cursor:pointer; font-family:inherit; color:#8a7f70; border-bottom:3px solid transparent; }
+  .tabs button.active { background:#fff; color:#E8542F; border-bottom-color:#E8542F; font-weight:bold; }
+  #chat { flex:1; padding:14px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:85%; padding:10px 13px; border-radius:14px; font-size:15px; line-height:1.7; }
+  .msg.bot { background:#F1F5F9; border-bottom-right-radius:4px; align-self:flex-start; }
+  .msg.user { background:#FF8A3D; color:#fff; border-bottom-left-radius:4px; align-self:flex-end; }
+  .card { background:#fff; border:1px solid #eee; border-radius:12px; padding:10px 12px; margin-top:8px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .card .t { font-weight:bold; font-size:14px; color:#2D3748; }
+  .card .d { font-size:13px; color:#718096; margin:3px 0; }
+  .card .p { font-size:14px; color:#E8542F; font-weight:bold; }
+  .card .aff { font-size:11px; color:#9c8f80; }
+  .card a { display:inline-block; margin-top:6px; font-size:13px; background:#FFF0E6; color:#E8542F; padding:5px 12px; border-radius:8px; text-decoration:none; }
+  .card .free { background:#E6F7EC; color:#1E9E50; font-size:12px; padding:2px 8px; border-radius:6px; margin-right:6px; }
+  .disc { font-size:12px; color:#a89f93; margin-top:8px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; padding:10px 14px; }
+  .chips button { background:#FFF0E6; border:1px solid #FFD9BE; color:#C24A1E; padding:7px 12px; border-radius:20px; font-size:13px; cursor:pointer; font-family:inherit; }
+  .inputbar { display:flex; gap:8px; padding:10px 14px; border-top:1px solid #eee; }
+  .inputbar input { flex:1; padding:11px 14px; border:1px solid #ddd; border-radius:22px; font-size:15px; font-family:inherit; outline:none; }
+  .inputbar button { background:#FF8A3D; color:#fff; border:none; border-radius:22px; padding:0 18px; font-size:15px; cursor:pointer; font-family:inherit; }
+  .note { text-align:center; font-size:11px; color:#a89f93; padding:6px; background:#faf6f0; }
+</style>
+<body>
+<div class="app">
+  <header>
+    <h1>مساعد Lawwin Kids</h1>
+    <p>نسخة تجربة، مش منشورة. بيرد من قايمة منتجاتنا الحقيقية.</p>
+  </header>
+  <div class="tabs">
+    <button id="tab-store" class="active" onclick="setMode('store')">مساعد المتجر</button>
+    <button id="tab-parents" onclick="setMode('parents')">مساعد أولياء الأمور</button>
+  </div>
+  <div id="chat"></div>
+  <div class="chips" id="chips"></div>
+  <div class="inputbar">
+    <input id="inp" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')ask()">
+    <button onclick="ask()">ابعت</button>
+  </div>
+  <div class="note" id="foot"></div>
+</div>
+<script>
+var DISC='السعر تقريبى وقت المراجعة، شوف السعر الحالى عند البائع.';
+var mode='store';
+var CATALOG = [
+ {
+  "id": "g-iiqcoa",
+  "name": "Lawwin Kids Coloring Pack Vol. 1 (11 pages)",
+  "cat": "coloring",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/iiqcoa",
+  "source": "gumroad",
+  "tags": [
+   "تلوين",
+   "coloring"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-difnb",
+  "name": "Lawwin Kids Shapes and Colors Pack Vol. 5",
+  "cat": "learning",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/difnb",
+  "source": "gumroad",
+  "tags": [
+   "أشكال",
+   "ألوان"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-esaii",
+  "name": "Lawwin Kids Arabic Numbers Pack Vol. 7 (الأرقام 1-10)",
+  "cat": "learning",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/esaii",
+  "source": "gumroad",
+  "tags": [
+   "أرقام",
+   "عربي"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-baypwb",
+  "name": "Lawwin Kids ABC English Letters K to T Vol. 8",
+  "cat": "learning",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/baypwb",
+  "source": "gumroad",
+  "tags": [
+   "حروف إنجليزي",
+   "ABC"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-xsvpnn",
+  "name": "Lawwin Kids ABC English Letters U to Z Vol. 9",
+  "cat": "learning",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/xsvpnn",
+  "source": "gumroad",
+  "tags": [
+   "حروف إنجليزي",
+   "ABC"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-islamic-coloring-book-pdf",
+  "name": "Islamic Coloring Book: duas, manners, stories (أدعية وآداب وقصص إسلامية للتلوين)",
+  "cat": "islamic",
+  "price": "$2.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/islamic-coloring-book-pdf",
+  "source": "gumroad",
+  "tags": [
+   "إسلامي",
+   "أدعية",
+   "آداب"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-hqfpfn",
+  "name": "Lawwin Kids: My First Colors (Free Sample)",
+  "cat": "coloring",
+  "price": "$0+",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/hqfpfn",
+  "source": "gumroad",
+  "tags": [
+   "مجاني",
+   "free"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-trhdmi",
+  "name": "Lawwin Kids Arabic Letters Pack Vol. 10 (س إلى ق)",
+  "cat": "learning",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/trhdmi",
+  "source": "gumroad",
+  "tags": [
+   "حروف عربي"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-mazfi",
+  "name": "Lawwin Kids Vehicles Coloring Pack Vol. 12",
+  "cat": "coloring",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/mazfi",
+  "source": "gumroad",
+  "tags": [
+   "مواصلات"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-xedqhe",
+  "name": "Lawwin Kids Animal Friends Pack Vol. 13",
+  "cat": "coloring",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/xedqhe",
+  "source": "gumroad",
+  "tags": [
+   "حيوانات"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-sycjqf",
+  "name": "Lawwin Kids Fruits Pack Vol. 14",
+  "cat": "coloring",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/sycjqf",
+  "source": "gumroad",
+  "tags": [
+   "فواكه"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-hkkapb",
+  "name": "Lawwin Kids School Time Pack Vol. 15",
+  "cat": "coloring",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/hkkapb",
+  "source": "gumroad",
+  "tags": [
+   "مدرسة"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "g-soxwjs",
+  "name": "Lawwin Kids Weather Pack Vol. 16",
+  "cat": "coloring",
+  "price": "$1.99",
+  "approx": false,
+  "link": "https://lawwinkids.gumroad.com/l/soxwjs",
+  "source": "gumroad",
+  "tags": [
+   "طقس"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "j-GE810TG1VQ0PPNAFAMZ",
+  "name": "لعبة 3 في 1 رياضية للأطفال (سلة وكورة وهوكي) - Jumia",
+  "cat": "toys",
+  "price": null,
+  "approx": true,
+  "link": "https://jmia.io/qBRuXJi",
+  "source": "jumia",
+  "tags": [
+   "لعبة",
+   "ألعاب"
+  ],
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "j-GE810SE1VPTONNAFAMZ",
+  "name": "بنج بونج صغير للأطفال - Jumia",
+  "cat": "toys",
+  "price": null,
+  "approx": true,
+  "link": "https://jmia.io/dUwpdpF",
+  "source": "jumia",
+  "tags": [
+   "لعبة",
+   "ألعاب"
+  ],
+  "updated": "2026-12-02"
+ }
+];
+
+var AR = {
+  "g-iiqcoa":"باقة تلوين Lawwin Kids المجلد 1 (11 صفحة)",
+  "g-difnb":"باقة الأشكال والألوان",
+  "g-esaii":"باقة الأرقام العربية من 1 إلى 10",
+  "g-baypwb":"باقة الحروف الإنجليزية K إلى T",
+  "g-xsvpnn":"باقة الحروف الإنجليزية U إلى Z",
+  "g-islamic-coloring-book-pdf":"الكتاب الإسلامى: أدعية وآداب وقصص للتلوين",
+  "g-hqfpfn":"عينة مجانية: أول ألوانى",
+  "g-trhdmi":"باقة الحروف العربية (س إلى ق)",
+  "g-mazfi":"باقة تلوين المواصلات",
+  "g-xedqhe":"باقة تلوين الحيوانات",
+  "g-sycjqf":"باقة تلوين الفواكه",
+  "g-hkkapb":"باقة تلوين المدرسة",
+  "g-soxwjs":"باقة تلوين الطقس",
+  "j-GE810TG1VQ0PPNAFAMZ":"لعبة 3 فى 1 رياضية للأطفال (سلة وكورة وهوكى)",
+  "j-GE810SE1VPTONNAFAMZ":"بنج بونج صغير للأطفال"
+};
+var TOOLS = "https://lawwinkids.github.io/";
+var YT = "https://www.youtube.com/@lawwinkids";
+var INTENTS = {
+  store: [
+    {k:["سلام","اهلا","أهلا","هاي","صباح","مساء"], r:"أهلاً وسهلاً! أنا مساعد Lawwin Kids. أقدر أرشحلك منتجات مناسبة لطفلك على حسب اهتمامه: تلوين، حروف، أرقام، ألعاب. تحب إيه؟"},
+    {k:["هدية","هدايا","عيد ميلاد"], r:"فكرة جميلة! دى أنسب هدايا مناسبة للأطفال عندنا:", cards:["j-GE810TG1VQ0PPNAFAMZ","g-iiqcoa","g-xedqhe"]},
+    {k:["تلوين","رسم","ألوان","الوان"], r:"للتلوين عندنا الباقات دى، وفيه عينة مجانية كمان:", cards:["g-iiqcoa","g-xedqhe","g-sycjqf","g-hqfpfn"]},
+    {k:["عربى","عربي","حروف عربية"], r:"لتعليم الحروف العربية:", cards:["g-trhdmi"]},
+    {k:["انجليزى","انجليزي","abc","ABC","إنجليزى"], r:"لتعليم الحروف الإنجليزية:", cards:["g-baypwb","g-xsvpnn"]},
+    {k:["حروف","قراءة","كتابة"], r:"للحروف عندنا عربى وإنجليزى:", cards:["g-trhdmi","g-baypwb"]},
+    {k:["رقم","أرقام","ارقام","عد","رياضيات"], r:"لتعليم الأرقام:", cards:["g-esaii"]},
+    {k:["اسلامى","إسلامى","اسلامي","إسلامي","أدعية","ادعية","آداب","صلاة","صلاه","قصة","قصص","حكاية","نوم"], r:"ده كتابنا الإسلامى للأطفال:", cards:["g-islamic-coloring-book-pdf"]},
+    {k:["لعبة","ألعاب","العاب","لعب","يلعب"], r:"من ألعاب الأطفال المتاحة:", cards:["j-GE810TG1VQ0PPNAFAMZ","j-GE810SE1VPTONNAFAMZ"]},
+    {k:["مجانى","مجاني","مجانا","بلاش","free"], r:"دى الحاجات المجانية عندنا:", cards:["g-hqfpfn"], extra:"وكمان عندنا أداة مجانية على موقعنا: لوحة تلوين باسم طفلك."},
+    {k:["سعر","بكام","أسعار","فلوس","غالى","رخيص"], priceReply:true, cards:["g-iiqcoa"]},
+    {k:["شحن","توصيل","استلام","يوصل"], r:"منتجاتنا الرقمية (الباقات والكتب) بتوصلك على إيميلك فوراً بعد الشراء. منتجات جوميا بتوصيل جوميا العادى لحد باب البيت."},
+    {k:["شكرا","شكراً","تمام"], r:"العفو! ربنا يبارك فيك وفى أولادك. لو محتاج أى حاجة تانى أنا موجود."}
+  ],
+  parents: [
+    {k:["سلام","اهلا","أهلا","هاي","صباح","مساء"], r:"أهلاً بيك! أنا مساعد أولياء الأمور من Lawwin Kids. أقدر أقترحلك أنشطة وقصص لطفلك. طفلك عنده كام سنة وبيحب إيه؟"},
+    {k:["نشاط","أنشطة","انشطة","يلعب","لعب","مشغول","وقت فراغ"], r:"دى أنشطة مجانية تقدر تعملها مع طفلك النهاردة:", acts:["name","sample"]},
+    {k:["حرف","حروف","قراءة","كتابة","عربى","عربي","مدرسة"], r:"لتقوية الحروف والكتابة:", acts:["arpack","sample"]},
+    {k:["فيديو","يوتيوب","مشاهدة","كرتون"], r:"فيديوهاتنا على يوتيوب:", acts:["yt"]},
+    {k:["نوم","قصة","قصص","حكاية","بكاء","عصبى","أدعية","ادعية"], r:"قصص وأدعية هادية قبل النوم:", acts:["islamic"]},
+    {k:["مجانى","مجاني","مجانا","بلاش"], r:"كل دول ببلاش خالص:", acts:["name","sample"]},
+    {k:["شكرا","شكراً","تمام"], r:"ربنا يبارك فيك وفى أولادك! لو محتاج أفكار تانية أنا هنا."}
+  ]
+};
+var ACTS = {
+  name:   {t:"لوحة تلوين باسم طفلك", d:"اكتب اسمه واطبعها له يومياً. أداة مجانية", p:"مجاناً", link:TOOLS, free:true},
+  sample: {t:"عينة تلوين مجانية: أول ألوانى", d:"حمّلها من متجرنا واطبعها فوراً", p:"مجاناً", ref:"g-hqfpfn", free:true},
+  arpack: {t:"باقة الحروف العربية (س إلى ق)", d:"من متجرنا على Gumroad", ref:"g-trhdmi"},
+  yt:     {t:"فيديوهات Lawwin Kids على يوتيوب", d:"فيديوهات تعليمية للأطفال على قناتنا", p:"مجاناً", link:YT, free:true},
+  islamic:{t:"الكتاب الإسلامى: أدعية وآداب وقصص", d:"20 صفحة تلوين بأدعية وآداب وقصص من القرآن، وكل صفحة بمصدرها (للأعمار 3-8)", ref:"g-islamic-coloring-book-pdf"}
+};
+var FALLBACK = {
+  store: "معلش مش فاهم قصدك. ممكن تسألنى عن هدية، تلوين، حروف، أرقام، ألعاب، أو أسعار؟",
+  parents: "معلش مش فاهم قصدك. ممكن تقولى محتاج نشاط، فيديو، قصة، أو مساعدة فى الحروف؟"
+};
+var SUGGEST = {
+  store: ["محتاج هدية لطفل","عندكم حاجة للتلوين؟","إزاى أعلمه الحروف؟","عندكم ألعاب؟","فيه حاجة مجانية؟"],
+  parents: ["اقترحلى نشاط لطفلى النهاردة","محتاج فيديو تعليمى لطفلى","قصة قبل النوم"]
+};
+
+function norm(s) {
+    return s.replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+}
+function candidates(t) {
+    const out = [t];
+    if (t.length > 3 && t[0] === 'و') out.push(t.slice(1));
+    [...out].forEach((x) => {
+        if (x.startsWith('لل') && x.length > 4) out.push(x.slice(2));
+        if (x.startsWith('ال') && x.length > 4) out.push(x.slice(2));
+    });
+    return out;
+}
+function hits(q, k) {
+    const nk = norm(k), nq = norm(q);
+    if (nk.indexOf(' ') !== -1) return (' ' + nq.replace(/[^\u0621-\u064Aa-z0-9]+/g, ' ') + ' ').indexOf(' ' + nk + ' ') !== -1;
+    const toks = nq.split(/[^\u0621-\u064Aa-z0-9]+/).filter(Boolean);
+    return toks.some((t) => candidates(t).some((c) => (nk.length <= 3 ? c === nk : c.startsWith(nk))));
+}
+
+function priceOf(id){var it=CATALOG.find(function(x){return x.id===id});return it&&it.price?it.price:''}
+function productCards(ids){var cards=[],disc=false;ids.forEach(function(id){var it=CATALOG.find(function(x){return x.id===id});if(!it)return;var f=it.price==='$0+';if(it.approx||(it.price&&!f))disc=true;cards.push({t:AR[id]||it.name,d:'من '+(it.source==='jumia'?'جوميا':'متجر Lawwin Kids'),p:f?'':(it.price||'شوف السعر عند البائع'),link:it.link,free:f,aff:it.source==='jumia'})});return {cards:cards,disc:disc}}
+function actCards(keys){var cards=[],disc=false;keys.forEach(function(k){var a=ACTS[k];if(!a)return;var ref=a.ref?CATALOG.find(function(x){return x.id===a.ref}):undefined;if(a.ref&&!ref)return;var link=ref?ref.link:a.link;var p=a.free?'':(ref&&ref.price?ref.price:a.p);if(!a.free)disc=true;cards.push({t:a.t,d:a.d,p:p,link:link,free:!!a.free})});return {cards:cards,disc:disc}}
+function answer(m,q){var L=INTENTS[m];for(var i=0;i<L.length;i++){var it=L[i];for(var j=0;j<it.k.length;j++){if(hits(q,it.k[j])){
+ if(it.priceReply){var r=productCards(it.cards);return {text:'باقات التلوين والتعليم على متجرنا بـ '+priceOf('g-iiqcoa')+'، والكتاب الإسلامى بـ '+priceOf('g-islamic-coloring-book-pdf')+'، وفيه عينة مجانية. منتجات جوميا سعرها بيظهر عند البائع لأنه بيتغير.',cards:r.cards,disc:true}}
+ if(it.cards){var r2=productCards(it.cards);return {text:it.r,cards:r2.cards,extra:it.extra,disc:r2.disc}}
+ if(it.acts){var r3=actCards(it.acts);return {text:it.r,cards:r3.cards,disc:r3.disc}}
+ return {text:it.r}}}}return {text:FALLBACK[m]}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function add(who,m){var c=document.getElementById('chat');var h='<div>'+esc(m.text)+'</div>';(m.cards||[]).forEach(function(k){h+='<div class="card"><div class="t">'+esc(k.t)+'</div><div class="d">'+esc(k.d)+'</div><div class="p">'+(k.free?'<span class="free">مجانى</span>':'')+esc(k.p)+'</div>'+(k.aff?'<div class="aff">لينك بعمولة لصالح Lawwin Kids</div>':'')+'<a href="'+esc(k.link)+'" target="_blank" rel="noopener noreferrer">شوف المنتج ←</a></div>'});if(m.extra)h+='<div class="d">'+esc(m.extra)+'</div>';if(m.disc)h+='<div class="disc">'+DISC+'</div>';var e=document.createElement('div');e.className='msg '+who;e.innerHTML=h;c.appendChild(e);c.scrollTop=c.scrollHeight}
+function hello(){document.getElementById('chat').innerHTML='';add('bot',{text:mode==='store'?'أهلاً! أنا مساعد متجر Lawwin Kids. اسألنى عن أى منتج لطفلك.':'أهلاً! أنا مساعد أولياء الأمور. أقترحلك أنشطة وقصص لطفلك.'})}
+function chips(){var c=document.getElementById('chips');c.innerHTML='';SUGGEST[mode].forEach(function(s){var b=document.createElement('button');b.textContent=s;b.onclick=function(){ask(s)};c.appendChild(b)})}
+function setMode(m){mode=m;document.getElementById('tab-store').className=m==='store'?'active':'';document.getElementById('tab-parents').className=m==='parents'?'active':'';hello();chips()}
+function ask(t){var i=document.getElementById('inp');var q=(t||i.value).trim();if(!q)return;i.value='';add('user',{text:q});add('bot',answer(mode,q))}
+document.getElementById('foot').textContent='منتجات مناسبة للأطفال ولقيمنا. آخر تحديث للكتالوج والأسعار: '+CATALOG.map(function(x){return x.updated}).sort().pop();
+hello();chips();
+</script>
+</body>
+</html>
