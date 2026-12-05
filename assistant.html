@@ -32,6 +32,13 @@
   .inputbar input { flex:1; padding:11px 14px; border:1px solid #ddd; border-radius:22px; font-size:15px; font-family:inherit; outline:none; }
   .inputbar button { background:#FF8A3D; color:#fff; border:none; border-radius:22px; padding:0 18px; font-size:15px; cursor:pointer; font-family:inherit; }
   .note { text-align:center; font-size:11px; color:#a89f93; padding:6px; background:#faf6f0; }
+  .promo { background:#FFF6E5; border-bottom:1px solid #FFE0B2; padding:10px 14px; text-align:center; }
+  .promo .pt { font-weight:bold; font-size:15px; color:#C2410C; }
+  .promo .pd { font-size:12px; color:#8a7f70; margin:3px 0 8px; }
+  .promo .pb { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .promo a { font-size:13px; padding:8px 14px; border-radius:20px; text-decoration:none; font-weight:bold; }
+  .promo a.p1 { background:#E8542F; color:#fff; }
+  .promo a.p2 { background:#fff; color:#E8542F; border:1px solid #E8542F; }
 </style>
 <body>
 <div class="app">
@@ -42,6 +49,14 @@
   <div class="tabs">
     <button id="tab-store" class="active" onclick="setMode('store')">مساعد المتجر</button>
     <button id="tab-parents" onclick="setMode('parents')">مساعد أولياء الأمور</button>
+  </div>
+  <div class="promo" id="christmas">
+    <div class="pt">My Big Christmas Coloring Book</div>
+    <div class="pd">٤٩ صفحة تلوين للطباعة في البيت، من ٢ لـ ٦ سنين</div>
+    <div class="pb">
+      <a class="p1" href="https://lawwinkids.gumroad.com/l/christmas-coloring-book-kids?utm_source=website&amp;utm_medium=site&amp;utm_campaign=christmas_coloring" target="_blank" rel="noopener noreferrer">الكتاب الكامل ٤.٩٩$</a>
+      <a class="p2" href="https://lawwinkids.gumroad.com/l/yyfwmp?utm_source=website&amp;utm_medium=site&amp;utm_campaign=christmas_sample" target="_blank" rel="noopener noreferrer">جرّب ٥ صفحات مجانًا</a>
+    </div>
   </div>
   <div id="chat"></div>
   <div class="chips" id="chips"></div>
