@@ -68,6 +68,10 @@
 </div>
 <script>
 var DISC='السعر تقريبى وقت المراجعة، شوف السعر الحالى عند البائع.';
+var PRICE_CHECK = {
+  "j-GE810TG1VQ0PPNAFAMZ": {p:"٦٣٠ ج.م", d:"٧ ديسمبر"},
+  "j-GE810SE1VPTONNAFAMZ": {p:"٢٧٠ ج.م", d:"٧ ديسمبر"}
+};
 var mode='store';
 var CATALOG = [
  {
@@ -361,7 +365,7 @@ function hits(q, k) {
 }
 
 function priceOf(id){var it=CATALOG.find(function(x){return x.id===id});return it&&it.price?it.price:''}
-function productCards(ids){var cards=[],disc=false;ids.forEach(function(id){var it=CATALOG.find(function(x){return x.id===id});if(!it)return;var f=it.price==='$0+';if(it.approx||(it.price&&!f))disc=true;cards.push({t:AR[id]||it.name,d:'من '+(it.source==='jumia'?'جوميا':'متجر Lawwin Kids'),p:f?'':(it.price||'شوف السعر عند البائع'),link:it.link,free:f,aff:it.source==='jumia'})});return {cards:cards,disc:disc}}
+function productCards(ids){var cards=[],disc=false;ids.forEach(function(id){var it=CATALOG.find(function(x){return x.id===id});if(!it)return;var f=it.price==='$0+';var pc=PRICE_CHECK[id];var priced=!!(it.price&&!f&&!it.approx);var nm=AR[id]||it.name;var src='من '+(it.source==='jumia'?'جوميا':'متجر Lawwin Kids');if(pc&&!priced){cards.push({t:nm,d:src,p:pc.p+' — اتأكدنا '+pc.d,link:it.link,free:false,aff:it.source==='jumia'});return}if(it.approx||(it.price&&!f))disc=true;cards.push({t:nm,d:src,p:f?'':(it.price||'شوف السعر عند البائع'),link:it.link,free:f,aff:it.source==='jumia'})});return {cards:cards,disc:disc}}
 function actCards(keys){var cards=[],disc=false;keys.forEach(function(k){var a=ACTS[k];if(!a)return;var ref=a.ref?CATALOG.find(function(x){return x.id===a.ref}):undefined;if(a.ref&&!ref)return;var link=ref?ref.link:a.link;var p=a.free?'':(ref&&ref.price?ref.price:a.p);if(!a.free)disc=true;cards.push({t:a.t,d:a.d,p:p,link:link,free:!!a.free})});return {cards:cards,disc:disc}}
 function answer(m,q){var L=INTENTS[m];for(var i=0;i<L.length;i++){var it=L[i];for(var j=0;j<it.k.length;j++){if(hits(q,it.k[j])){
  if(it.priceReply){var r=productCards(it.cards);return {text:'باقات التلوين والتعليم على متجرنا بـ '+priceOf('g-iiqcoa')+'، والكتاب الإسلامى بـ '+priceOf('g-islamic-coloring-book-pdf')+'، وفيه عينة مجانية. منتجات جوميا سعرها بيظهر عند البائع لأنه بيتغير.',cards:r.cards,disc:true}}
