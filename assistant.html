@@ -298,6 +298,7 @@ var TOOLS = "https://lawwinkids.github.io/";
 var YT = "https://www.youtube.com/@lawwinkids";
 var INTENTS = {
   store: [
+    {k:["كريسماس","كرسمس","christmas","سانتا","شتا","شتاء"], r:"ده كتاب تلوين الكريسماس، وفيه عينة ٥ صفحات مجانية تجربها الأول:", acts:["christmas","christmasFree"]},
     {k:["سلام","اهلا","أهلا","هاي","صباح","مساء"], r:"أهلاً وسهلاً! أنا مساعد Lawwin Kids. أقدر أرشحلك منتجات مناسبة لطفلك على حسب اهتمامه: تلوين، حروف، أرقام، ألعاب. تحب إيه؟"},
     {k:["هدية","هدايا","عيد ميلاد"], r:"فكرة جميلة! دى أنسب هدايا مناسبة للأطفال عندنا:", cards:["j-GE810TG1VQ0PPNAFAMZ","g-iiqcoa","g-xedqhe"]},
     {k:["تلوين","رسم","ألوان","الوان"], r:"للتلوين عندنا الباقات دى، وفيه عينة مجانية كمان:", cards:["g-iiqcoa","g-xedqhe","g-sycjqf","g-hqfpfn"]},
@@ -327,7 +328,9 @@ var ACTS = {
   sample: {t:"عينة تلوين مجانية: أول ألوانى", d:"حمّلها من متجرنا واطبعها فوراً", p:"مجاناً", ref:"g-hqfpfn", free:true},
   arpack: {t:"باقة الحروف العربية (س إلى ق)", d:"من متجرنا على Gumroad", ref:"g-trhdmi"},
   yt:     {t:"فيديوهات Lawwin Kids على يوتيوب", d:"فيديوهات تعليمية للأطفال على قناتنا", p:"مجاناً", link:YT, free:true},
-  islamic:{t:"الكتاب الإسلامى: أدعية وآداب وقصص", d:"20 صفحة تلوين بأدعية وآداب وقصص من القرآن، وكل صفحة بمصدرها (للأعمار 3-8)", ref:"g-islamic-coloring-book-pdf"}
+  islamic:{t:"الكتاب الإسلامى: أدعية وآداب وقصص", d:"20 صفحة تلوين بأدعية وآداب وقصص من القرآن، وكل صفحة بمصدرها (للأعمار 3-8)", ref:"g-islamic-coloring-book-pdf"},
+  christmas:{t:"My Big Christmas Coloring Book", d:"٤٩ صفحة تلوين للطباعة في البيت، من ٢ لـ ٦ سنين", p:"$4.99", link:"https://lawwinkids.gumroad.com/l/christmas-coloring-book-kids?utm_source=website&utm_medium=site&utm_campaign=christmas_coloring"},
+  christmasFree:{t:"عينة مجانية: ٥ صفحات من كتاب الكريسماس", d:"حمّلها واطبعها فوراً", p:"مجاناً", free:true, link:"https://lawwinkids.gumroad.com/l/yyfwmp?utm_source=website&utm_medium=site&utm_campaign=christmas_sample"}
 };
 var FALLBACK = {
   store: "معلش مش فاهم قصدك. ممكن تسألنى عن هدية، تلوين، حروف، أرقام، ألعاب، أو أسعار؟",
